@@ -1,15 +1,28 @@
 # Sistema para Banco
 
-Java RESTful API
+API RESTful em Java para sistema de banco, com cadastro de usuários, contas, cartões, funcionalidades e notícias. Projeto de estudo desenvolvido com Spring Boot.
 
-## Principais Tecnologias
- - **Java 17**: Utilizaremos a versão LTS mais recente do Java para tirar vantagem das últimas inovações que essa linguagem robusta e amplamente utilizada oferece;
- - **Spring Boot 3**: Trabalharemos com a mais nova versão do Spring Boot, que maximiza a produtividade do desenvolvedor por meio de sua poderosa premissa de autoconfiguração;
- - **Spring Data JPA**: Exploraremos como essa ferramenta pode simplificar nossa camada de acesso aos dados, facilitando a integração com bancos de dados SQL;
- - **OpenAPI (Swagger)**: Vamos criar uma documentação de API eficaz e fácil de entender usando a OpenAPI (Swagger), perfeitamente alinhada com a alta produtividade que o Spring Boot oferece;
- - **Railway**: facilita o deploy e monitoramento de nossas soluções na nuvem, além de oferecer diversos bancos de dados como serviço e pipelines de CI/CD.
+## 🛠️ Principais tecnologias
 
-## Diagrama de Classes (Domínio da API)
+- **Java 17**
+- **Spring Boot 3.1.2**
+- **Spring Data JPA** — camada de acesso a dados com bancos SQL
+- **OpenAPI (Swagger)** — documentação da API com springdoc-openapi 2.1.0
+- **H2 e PostgreSQL** — banco em memória para desenvolvimento e PostgreSQL em produção
+- **Gradle** — build do projeto
+- **JUnit** — testes
+
+## 📁 Estrutura do projeto
+
+```
+src/main/java/me/dio/
+├── Application.java   # ponto de entrada da aplicação
+├── controller/        # endpoints REST
+├── domain/            # entidades do domínio (User, Account, Feature, Card, News)
+└── service/           # regras de negócio
+```
+
+## 📖 Diagrama de classes (domínio da API)
 
 ```mermaid
 classDiagram
@@ -49,3 +62,16 @@ classDiagram
   User "1" *-- "N" News
 ```
 
+## ▶️ Como rodar o projeto
+
+```bash
+git clone https://github.com/klebergomes34/Sistema-para-banco.git
+cd Sistema-para-banco
+./gradlew bootRun
+```
+
+A API fica disponível em `http://localhost:8080` e a documentação Swagger em `http://localhost:8080/swagger-ui.html`.
+
+## ☁️ Deploy
+
+O projeto inclui um `Procfile` para deploy na Railway, com suporte a bancos de dados como serviço e pipelines de CI/CD.
